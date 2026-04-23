@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="container mt-4">
+
+    <!-- 🔐 AUTH CHECK -->
+    <script>
+        const user = JSON.parse(localStorage.getItem("user"));
+
+        if (!user || user.role !== "Student") {
+            window.location.href = "/view/login.html";
+        }
+    </script>
+
+    <!-- 🚪 LOGOUT -->
+    <button class="btn btn-danger mb-3" onclick="logout()">Çıkış Yap</button>
+
+    <script>
+        function logout() {
+            localStorage.removeItem("user");
+            window.location.href = "/view/login.html";
+        }
+    </script>
+
+    <h2>👨‍🎓 Öğrenci Paneli</h2>
+
+    <div id="info" class="alert alert-info mt-3"></div>
+
+    <script>
+        fetch("/api/computers")
+            .then(r => r.json())
+            .then(data => {
+
+                const user = JSON.parse(localStorage.getItem("user"));
+
+                const pc = data.find(x => x.user && x.user.id === user.id);
+
+                const infoDiv = document.getElementById("info");
+
+                if (!pc) {
+                    infoDiv.innerText = "Henüz bilgisayar atanmadı.";
+                    return;
+                }
+
+                infoDiv.innerHTML = `
+            <b>Asset Code:</b> ${pc.assetCode} <br>
+            <b>Marka:</b> ${pc.brand} <br>
+            <b>CPU:</b> ${pc.cpu} <br>
+            <b>RAM:</b> ${pc.ram}
+        `;
+            });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+@LRP_Project_Vize_Osman_Emin_Türk_HostAddress = http://localhost:5262
+
+GET {{LRP_Project_Vize_Osman_Emin_Türk_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
